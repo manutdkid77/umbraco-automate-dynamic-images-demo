@@ -1,0 +1,161 @@
+{
+  "formatVersion": "1.0",
+  "exportedAt": "2026-11-24T04:18:25.6168384Z",
+  "exportedFrom": {
+    "product": "Umbraco.Automate",
+    "version": "17.6.0\u002B185bd61"
+  },
+  "automation": {
+    "id": "a98a3258-2724-4ea6-a9c0-0efab7f1c6cf",
+    "alias": "share-image-pre-flight",
+    "name": "Share image pre-flight",
+    "description": null,
+    "trigger": {
+      "triggerAlias": "umbracoAutomate.contentPublished",
+      "settings": {
+        "contentTypes": "0f63b49a-5423-46bd-91fa-0e78bbd2f6d6",
+        "onAutomationOriginatedEvent": [
+          "SkipAlways"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "id": "9dadd12f-11ed-4be9-9183-c963fbf26436",
+        "actionAlias": "dynamicImages.check",
+        "name": "Check Dynamic Image",
+        "alias": "check",
+        "connectionAlias": null,
+        "settings": {
+          "contentKey": "${ trigger.contentKey }",
+          "templateAlias": "christmasArticleOgImage",
+          "checkOverlaps": true,
+          "allowedOverlaps": []
+        },
+        "inputMappings": {},
+        "position": {
+          "x": 380,
+          "y": 237.1470588235294
+        },
+        "errorBehavior": 2,
+        "retryInterval": null,
+        "maxRetries": null
+      },
+      {
+        "id": "561fcf26-4e4c-4f27-8a2f-6e99e25973a8",
+        "actionAlias": "umbracoAutomate.notifyEditor",
+        "name": "Notify Editor",
+        "alias": "notifyEditor",
+        "connectionAlias": null,
+        "settings": {
+          "contentKey": "${ trigger.contentKey }",
+          "title": "Share image needs a look",
+          "message": "${ steps.check.problemLines }\n\nAn approval has been requested before the image is generated.",
+          "severity": "Warning"
+        },
+        "inputMappings": {},
+        "position": {
+          "x": 765.8823529411765,
+          "y": 531.2647058823529
+        },
+        "errorBehavior": 2,
+        "retryInterval": null,
+        "maxRetries": null
+      },
+      {
+        "id": "274c0eb9-03fe-4f31-8307-ad0ae56cb97d",
+        "actionAlias": "umbracoAutomate.requestApproval",
+        "name": "Request Approval",
+        "alias": "requestApproval",
+        "connectionAlias": null,
+        "settings": {
+          "prompt": "Page: ${ steps.check.contentPath } (${ steps.check.contentUrl }). Problems: ${ steps.check.problems }. Generate the share image anyway?",
+          "timeoutHours": 48
+        },
+        "inputMappings": {},
+        "position": {
+          "x": 907.0588235294118,
+          "y": 825.3823529411766
+        },
+        "errorBehavior": 2,
+        "retryInterval": null,
+        "maxRetries": null
+      },
+      {
+        "id": "2b4844d3-f910-4af6-9e92-a346c36d45f3",
+        "actionAlias": "dynamicImages.generate",
+        "name": "Generate Dynamic Image",
+        "alias": "generate",
+        "connectionAlias": null,
+        "settings": {
+          "contentKey": "${ trigger.contentKey }",
+          "templateAlias": "christmasArticleOgImage",
+          "publish": true,
+          "textOverrides": [],
+          "backgroundColour": null
+        },
+        "inputMappings": {},
+        "position": {
+          "x": 758.5588235294118,
+          "y": 1005.3823529411766
+        },
+        "errorBehavior": 2,
+        "retryInterval": null,
+        "maxRetries": null
+      }
+    ],
+    "connections": [
+      {
+        "sourceStepId": "00000000-0000-0000-0000-000000000000",
+        "sourceHandle": null,
+        "targetStepId": "9dadd12f-11ed-4be9-9183-c963fbf26436",
+        "targetHandle": null,
+        "outcome": null,
+        "filter": null
+      },
+      {
+        "sourceStepId": "9dadd12f-11ed-4be9-9183-c963fbf26436",
+        "sourceHandle": "needsReview",
+        "targetStepId": "561fcf26-4e4c-4f27-8a2f-6e99e25973a8",
+        "targetHandle": null,
+        "outcome": "needsReview",
+        "filter": null
+      },
+      {
+        "sourceStepId": "561fcf26-4e4c-4f27-8a2f-6e99e25973a8",
+        "sourceHandle": "success",
+        "targetStepId": "274c0eb9-03fe-4f31-8307-ad0ae56cb97d",
+        "targetHandle": null,
+        "outcome": "success",
+        "filter": null
+      },
+      {
+        "sourceStepId": "561fcf26-4e4c-4f27-8a2f-6e99e25973a8",
+        "sourceHandle": "notFound",
+        "targetStepId": "274c0eb9-03fe-4f31-8307-ad0ae56cb97d",
+        "targetHandle": null,
+        "outcome": "notFound",
+        "filter": null
+      },
+      {
+        "sourceStepId": "274c0eb9-03fe-4f31-8307-ad0ae56cb97d",
+        "sourceHandle": "approved",
+        "targetStepId": "2b4844d3-f910-4af6-9e92-a346c36d45f3",
+        "targetHandle": null,
+        "outcome": "approved",
+        "filter": null
+      },
+      {
+        "sourceStepId": "9dadd12f-11ed-4be9-9183-c963fbf26436",
+        "sourceHandle": "clean",
+        "targetStepId": "2b4844d3-f910-4af6-9e92-a346c36d45f3",
+        "targetHandle": null,
+        "outcome": "clean",
+        "filter": null
+      }
+    ],
+    "canvasState": "{\u0022viewport\u0022:{\u0022x\u0022:264.4852941176471,\u0022y\u0022:-298.09558823529414,\u0022zoom\u0022:0.5},\u0022triggerPosition\u0022:{\u0022x\u0022:250,\u0022y\u0022:50}}",
+    "notificationSettings": null
+  },
+  "connectionReferences": []
+}

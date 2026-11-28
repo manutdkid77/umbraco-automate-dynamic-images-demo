@@ -1,0 +1,7 @@
+# Build output and local tooling only. Project-specific ignores live in AutomateDynamicImages.Blog/.gitignore.
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+TestResults/
