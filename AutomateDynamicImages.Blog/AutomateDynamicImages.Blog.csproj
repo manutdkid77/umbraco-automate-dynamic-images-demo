@@ -7,8 +7,8 @@
     <!-- Disable compression. E.g. for umbraco backoffice files. These files should be precompressed by node and not let dotnet handle it -->
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms" Version="17.7.0" />
-    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.7.0" />
+    <PackageReference Include="Umbraco.Cms" Version="17.8.2" />
+    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.8.2" />
     <PackageReference Include="uSync.Command.Setup" Version="17.0.0" />
     <!-- Umbraco Automate 17.6.0 needs Umbraco 17.6.0 or later and below 18. -->
     <PackageReference Include="Umbraco.Automate" Version="17.6.0" />
