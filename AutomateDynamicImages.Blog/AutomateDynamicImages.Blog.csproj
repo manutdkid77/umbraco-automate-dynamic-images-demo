@@ -9,21 +9,19 @@
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" Version="17.8.2" />
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.8.2" />
-    <PackageReference Include="uSync.Command.Setup" Version="17.0.0" />
+    <PackageReference Include="uSync.Command.Setup" Version="17.3.0" />
     <!-- Umbraco Automate 17.6.0 needs Umbraco 17.6.0 or later and below 18. -->
     <PackageReference Include="Umbraco.Automate" Version="17.6.0" />
     <ProjectReference Include="..\AutomateDynamicImages.Core\AutomateDynamicImages.Core.csproj" />
     <ProjectReference Include="..\AutomateDynamicImages.Models\AutomateDynamicImages.Models.csproj" />
-    <PackageReference Include="uSync" Version="17.3.5" />
+    <PackageReference Include="uSync" Version="17.6.4" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Dynamic Images is not on NuGet yet, so it is consumed from source. Swap this for a
-         PackageReference to Umbraco.Community.DynamicImages once Paul publishes the RC. -->
-    <ProjectReference Include="..\..\Umbraco.Community.DynamicImages\src\DynamicImages\Umbraco.Community.DynamicImages.csproj" />
+    <PackageReference Include="Umbraco.Community.DynamicImages" Version="1.0.0" />
     <!-- The package's optional uSync companion. With it, first boot imports the fonts and the
          Article OG image template from uSync/v17/DynamicImages*, keeping the font keys the
          template's layers point at. -->
-    <ProjectReference Include="..\..\Umbraco.Community.DynamicImages\src\DynamicImages.uSync\Umbraco.Community.DynamicImages.uSync.csproj" />
+    <PackageReference Include="Umbraco.Community.DynamicImages.uSync" Version="1.0.0" />
   </ItemGroup>
   <ItemGroup>
     <!-- Opt-in to app-local ICU to ensure consistent globalization APIs across different platforms -->
